@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pac-Man Leaderboard</title>
+    <style>
+        body {
+            background-color: #000;
+            color: #fff;
+            font-family: 'Courier New', monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 50px;
+            margin: 0;
+        }
+
+        h1 { 
+            color: #ffff00; 
+            text-shadow: 0 0 10px #ffff00, 0 0 20px #ff0000; 
+            letter-spacing: 5px;
+            font-size: 3rem;
+            margin-bottom: 30px;
+        }
+
+        table {
+            width: 85%;
+            border-collapse: collapse;
+            border: 3px solid #00ffff;
+            box-shadow: 0 0 25px rgba(0, 255, 255, 0.4);
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        th, td {
+            padding: 18px;
+            border: 1px solid #00ffff;
+            text-align: center;
+        }
+
+        th { 
+            background-color: #00ffff; 
+            color: #000; 
+            font-size: 1.4rem;
+            text-transform: uppercase;
+        }
+
+        tr:nth-child(even) { background-color: #0a0a0a; }
+        tr:hover { background-color: #1a1a1a; }
+        
+        /* Difficulty Styling */
+        .level-hard { 
+            color: #ff0055; 
+            font-weight: bold; 
+            text-shadow: 0 0 8px #ff0055;
+        }
+
+        .level-normal { 
+            color: #00ff00; 
+            font-weight: bold; 
+            text-shadow: 0 0 8px #00ff00;
+        }
+
+        .back-btn {
+            margin-top: 40px;
+            color: #ff00ff;
+            text-decoration: none;
+            border: 2px solid #ff00ff;
+            padding: 12px 30px;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: 0.3s;
+            box-shadow: 0 0 10px #ff00ff;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .back-btn:hover {
+            background: #ff00ff;
+            color: #fff;
+            box-shadow: 0 0 30px #ff00ff;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🏆 GLOBAL LEADERBOARD</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Rank</th>
+                <th>Player</th>
+                <th>Mode</th>
+                <th>Score</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+    </table>
+
+    <a href="index.html" class="back-btn">Main Menu</a>
+
+   <script>
+        async function loadScores() {
+            const tableBody = document.getElementById('tableBody');
+            
+            // Initial loading state
+            tableBody.innerHTML = "<tr><td colspan='4' style='color: yellow;'>ACCESSING ARCADE RECORDS...</td></tr>";
+            
+            try {
+                // Fetch data from server
+                const response = await fetch('/api/highscores');
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP Error: ${response.status}`);
+                }
+                
+                const scores = await response.json();
+
+                // Handle empty database
+                if (scores.length === 0) {
+                    tableBody.innerHTML = "<tr><td colspan='4'>NO RECORDS FOUND. BE THE FIRST TO PLAY!</td></tr>";
+                    return;
+                }
+
+                // Clear table and populate
+                tableBody.innerHTML = ""; 
+                scores.forEach((entry, index) => {
+                    // Normalize the difficulty value from DB
+                    const rawMode = entry.difficulty || 'normal';
+                    const mode = rawMode.toLowerCase().trim();
+                    
+                    const modeDisplay = mode.toUpperCase();
+                    const modeClass = (mode === 'hard') ? 'level-hard' : 'level-normal';
+                    
+                    const row = `
+                        <tr>
+                            <td style="color: #fff;">#${index + 1}</td>
+                            <td style="color: #00ffff; font-weight: bold;">${entry.name.toUpperCase()}</td>
+                            <td class="${modeClass}">${modeDisplay}</td>
+                            <td style="color: #ffff00; font-weight: bold;">${entry.score.toString().padStart(5, '0')}</td>
+                        </tr>`;
+                    tableBody.innerHTML += row;
+                });
+                
+            } catch (err) {
+                // Error display
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan='4' style='color: #ff0055; font-weight: bold;'>
+                            CONNECTION ERROR<br>
+                            <span style="font-size: 0.8em; font-weight: normal; color: #fff;">
+                                Check if server.js is running and scores.db is accessible.
+                            </span>
+                        </td>
+                    </tr>`;
+                console.error("Leaderboard Error:", err);
+            }
+        }
+
+        // Run when page is ready
+        document.addEventListener('DOMContentLoaded', loadScores);
+    </script>
+</body>
+</html>

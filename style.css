@@ -1,0 +1,74 @@
+/* BODY BACKGROUND */
+
+body{
+margin:0;
+padding:0;
+
+background-image:url("images/bg.jpg");
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+
+height:100vh;
+
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+
+font-family:Arial, Helvetica, sans-serif;
+color:white;
+}
+
+/* MENU PAGE */
+
+.menu{
+text-align:center;
+background:rgba(0,0,0,0.6);
+padding:40px;
+border-radius:12px;
+box-shadow:0 0 20px rgba(0,0,0,0.8);
+}
+
+.menu h1{
+font-size:60px;
+margin-bottom:30px;
+letter-spacing:5px;
+}
+
+/* BUTTONS */
+
+button{
+font-size:22px;
+padding:12px 35px;
+margin:10px;
+
+background:yellow;
+color:black;
+
+border:none;
+border-radius:8px;
+
+cursor:pointer;
+transition:0.2s;
+}
+
+button:hover{
+background:orange;
+transform:scale(1.05);
+}
+
+/* GAME CANVAS */
+
+canvas{
+border:5px solid blue;
+background:black;
+margin-top:20px;
+}
+
+/* SCORE TEXT */
+
+h2{
+margin-top:10px;
+color:white;
+}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pacman - Arcade Edition</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <style>
+        body { 
+            background-color: #111; 
+            color: white; 
+            display: flex; /* Added display flex to center properly */
+            flex-direction: column; 
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        .ui-container { margin-bottom: 15px; text-align: center; }
+        canvas { 
+            border: 4px solid #2222bb; 
+            box-shadow: 0 0 15px rgba(0,0,255,0.5); 
+            background: black;
+        }
+        .buttons { margin-top: 15px; }
+        button {
+            padding: 8px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background: yellow;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            margin: 0 5px;
+            transition: 0.2s;
+        }
+        button:hover { background: #fffb00; transform: scale(1.05); }
+    </style>
+</head>
+<body>
+
+    <div id="ui-container" style="color: white; font-family: 'Courier New', Courier, monospace; font-size: 20px; margin-bottom: 10px; text-align: center;">
+        SCORE: <span id="score">00000</span> | 
+        HIGH SCORE: <span id="high-score">00000</span> | 
+        LIVES: <span id="lives">3</span>
+    </div>
+
+    <canvas id="game"></canvas>
+
+    <div class="buttons">
+        <button onclick="location.reload()">Restart</button>
+        <button onclick="window.location.href='index.html'">Home</button>
+    </div>
+
+    <script>
+        // Replace these with your actual Supabase project credentials
+        const SUPABASE_URL = 'https://your-project-url.supabase.co';
+        const SUPABASE_ANON_KEY = 'your-anon-key-here';
+        const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    </script>
+
+    <script src="game.js"></script>
+</body>
+</html>

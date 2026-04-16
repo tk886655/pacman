@@ -1,0 +1,49 @@
+body {
+  margin: 0;
+  height: 100vh;
+  /* Updated to use your Pac-Man image */
+  background: url("pacmanimage.webp") center/cover no-repeat;
+  /* Added black fallback for a seamless look */
+  background-color: #000; 
+  
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+}
+
+.menu {
+  text-align: center;
+  /* Semi-transparent black box so the menu "pops" against the ghosts */
+  background: rgba(0, 0, 0, 0.75); 
+  padding: 40px;
+  border-radius: 20px;
+  border: 2px solid yellow; /* Optional: adds a retro neon border */
+}
+
+h1 {
+  color: yellow;
+  font-size: 80px;
+  margin-top: 0;
+  text-shadow: 3px 3px 0px #000; /* Makes the yellow text easier to read */
+}
+
+button {
+  display: block;
+  margin: 20px auto;
+  padding: 15px 40px;
+  font-size: 25px;
+  cursor: pointer;
+  background: yellow;
+  color: black;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  transition: transform 0.2s, background 0.2s;
+}
+
+/* Added a hover effect for a better "Game" feel */
+button:hover {
+  background: #fffb00;
+  transform: scale(1.1);
+}

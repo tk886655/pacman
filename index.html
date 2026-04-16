@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pac-Man Arcade</title>
+    <style>
+        body {
+            background-color: #000;
+            color: white;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        h1 {
+            font-size: 4rem;
+            color: #ffff00;
+            text-shadow: 0 0 10px #ffff00, 0 0 20px #ff0000;
+            margin-bottom: 50px;
+            letter-spacing: 10px;
+            text-align: center;
+        }
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 300px;
+        }
+
+        button {
+            background: transparent;
+            color: #00ffff;
+            border: 3px solid #00ffff;
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+            box-shadow: 0 0 10px #00ffff;
+            outline: none;
+        }
+
+        button:hover {
+            background-color: #00ffff;
+            color: #000;
+            box-shadow: 0 0 30px #00ffff;
+            transform: scale(1.1);
+        }
+
+        /* HARD MODE BUTTON STYLE */
+        .btn-hard {
+            color: #ff0055;
+            border-color: #ff0055;
+            box-shadow: 0 0 10px #ff0055;
+        }
+
+        .btn-hard:hover {
+            background-color: #ff0055;
+            color: #fff;
+            box-shadow: 0 0 30px #ff0055;
+        }
+
+        /* LEADERBOARD BUTTON STYLE */
+        .btn-leaderboard {
+            color: #bd00ff;
+            border-color: #bd00ff;
+            box-shadow: 0 0 10px #bd00ff;
+            margin-top: 10px;
+        }
+
+        .btn-leaderboard:hover {
+            background-color: #bd00ff;
+            color: #fff;
+            box-shadow: 0 0 30px #bd00ff;
+        }
+
+        .pacman-deco {
+            margin-top: 40px;
+            font-size: 2.5rem;
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { opacity: 0.6; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1.05); }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>PAC-MAN<br><span style="font-size: 1.5rem; color: #00ff00; text-shadow: none; letter-spacing: 2px;">ARCADE EDITION</span></h1>
+
+    <div class="menu">
+        <button onclick="window.location.href='game.html?difficulty=normal'">Normal Mode</button>
+        <button class="btn-hard" onclick="window.location.href='game.html?difficulty=hard'">Hard Mode</button>
+        <button class="btn-leaderboard" onclick="window.location.href='leaderboard.html'">Leaderboard</button>
+    </div>
+
+    <div class="pacman-deco">
+        <span style="color: yellow;">ᗧ</span> 
+        <span style="color: white; font-size: 1rem;">· · ·</span> 
+        <span style="color: #ff0000; text-shadow: 0 0 10px #ff0000;">ᗣ</span>
+        <span style="color: #ffb8ff; text-shadow: 0 0 10px #ffb8ff;">ᗣ</span>
+        <span style="color: #00ffff; text-shadow: 0 0 10px #00ffff;">ᗣ</span>
+        <span style="color: #ffb852; text-shadow: 0 0 10px #ffb852;">ᗣ</span>
+    </div>
+
+</body>
+</html>
